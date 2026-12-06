@@ -1,0 +1,30 @@
+name: multi_timer
+description: 多段计时器 - 安卓手机与平板通用的多段语音计时 App
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_tts: ^4.2.0
+  shared_preferences: ^2.3.0
+  wakelock_plus: ^1.2.0
+  vibration: ^3.1.0
+  audioplayers: ^6.1.0
+  share_plus: ^13.3.1
+  file_picker: ^13.4.1
+  path_provider: ^2.1.6
+  image_picker: ^1.2.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/audio/
