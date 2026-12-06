@@ -42,6 +42,20 @@ jobs:
           flutter --version
           java -version
 
+      - name: 全局禁用 lint（绕过 CI 上 lint 工具的 NoSuchMethodError 崩溃）
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.gradle/init.d"
+          cat > "$HOME/.gradle/init.d/disable-lint.gradle" <<'EOF'
+          gradle.allprojects {
+            tasks.matching { it.name.startsWith("lint") }.configureEach {
+              enabled = false
+            }
+          }
+          EOF
+          echo "已写入 disable-lint.gradle："
+          cat "$HOME/.gradle/init.d/disable-lint.gradle"
+
       - name: 构建通用包（all）
         run: flutter build apk --release
 
